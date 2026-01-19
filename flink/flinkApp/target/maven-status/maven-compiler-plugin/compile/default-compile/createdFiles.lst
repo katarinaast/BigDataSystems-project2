@@ -1,0 +1,10 @@
+bigdata\analytics\CrimeStatsAggFn.class
+bigdata\App.class
+bigdata\deserializers\CrimeAggSerializer.class
+bigdata\deserializers\CrimeEventDeserializer.class
+bigdata\classes\CrimeEvent.class
+bigdata\analytics\CrimeStatsWindowFn.class
+bigdata\analytics\CrimeStatsAcc.class
+bigdata\analytics\CrimeStatsResult.class
+bigdata\classes\CrimeAgg.class
+bigdata\util\TimeParser.class

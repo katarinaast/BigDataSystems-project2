@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+  spark-master:
+    image: bde2020/spark-master:3.1.2-hadoop3.2
+    container_name: spark-master
+    environment:
+      - SPARK_MODE=master
+    ports:
+      - "8080:8080"
+      - "7077:7077"
+    networks: [bigdata-net]
+
+  spark-worker:
+    image: bde2020/spark-worker:3.1.2-hadoop3.2
+    container_name: spark-worker
+    environment:
+      - SPARK_MODE=worker
+      - SPARK_MASTER_URL=spark://spark-master:7077
+    ports:
+      - "8081:8081"
+    depends_on: [spark-master]
+    networks: [bigdata-net]
+
+  streaming:
+    build: ./streamingApp
+    container_name: streaming
+    restart: unless-stopped
+    depends_on: [spark-master]
+    networks: [bigdata-net]
+    environment:
+      KAFKA_URL: kafka:9092
+      KAFKA_INPUT_TOPIC: crime-events
+      KAFKA_OUTPUT_TOPIC: crime-agg
+      WINDOW_TYPE: tumbling
+      WINDOW_DURATION: 60 seconds
+      SLIDE_DURATION: 60 seconds
+      STATS_FIELD: x_coordinate
+
+  consumer:
+    build: ../consumer
+    container_name: consumer
+    restart: unless-stopped
+    depends_on: [spark-master]
+    networks: [bigdata-net]
+    environment:
+      KAFKA_OUTPUT_TOPIC: crime-agg
+      CASSANDRA_HOST: cassandra
+      CASSANDRA_PORT: 9042
+
+networks:
+  bigdata-net:
+    external: true
+    name: projekat2_bigdata-net

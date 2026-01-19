@@ -1,0 +1,10 @@
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\classes\CrimeAgg.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\util\TimeParser.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\analytics\CrimeStatsAggFn.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\analytics\CrimeStatsWindowFn.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\App.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\deserializers\CrimeEventDeserializer.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\classes\CrimeEvent.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\analytics\CrimeStatsAcc.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\analytics\CrimeStatsResult.java
+C:\Users\katar\Master\BigData\Projekat2\flink\flinkApp\src\main\java\bigdata\deserializers\CrimeAggSerializer.java
