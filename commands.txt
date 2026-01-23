@@ -1,0 +1,23 @@
+docker-compose up -d --build
+
+cd streaming
+docker-compose up --build
+docker exec -it cassandra bash
+cqlsh
+SELECT * FROM bigdata.crime_aggregate LIMIT 5;
+SELECT COUNT(*) FROM bigdata.crime_aggregate;
+docker-compose down
+
+
+cd ..
+cd flink
+cd flinkapp
+mvn clean package 
+cd ..
+
+docker compose up --build
+docker exec -it jobmanager bash -lc "flink run -c bigdata.App /opt/flink/usrlib/streaming-1.0-SNAPSHOT.jar“ 
+docker exec -it cassandra bash
+cqlsh
+SELECT * FROM bigdata.crime_aggregate LIMIT 5;
+SELECT COUNT(*) FROM bigdata.crime_aggregate;
